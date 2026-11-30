@@ -36,7 +36,7 @@ jobs:
           podman run -d --name smoke -p 8080:8080 $LOCAL_IMAGE
           trap 'podman rm -f smoke' EXIT
           for attempt in {1..10}; do
-            if curl -fsS http://localhost:8080/health; then
+            if curl -fsS http://127.0.0.1:8080/health; then
               exit 0
             fi
             sleep 2
