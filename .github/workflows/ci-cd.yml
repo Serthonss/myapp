@@ -42,7 +42,7 @@ jobs:
         run: podman save -o image.tar $LOCAL_IMAGE
 
       - name: Scan kerentanan (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           input: image.tar
           severity: CRITICAL,HIGH
@@ -83,3 +83,4 @@ jobs:
           podman tag $LOCAL_IMAGE $REMOTE_IMAGE:latest
           podman push $REMOTE_IMAGE:${{ github.sha }}
           podman push $REMOTE_IMAGE:latest
+
